@@ -302,4 +302,68 @@ body:has(.nav-item:focus-visible) .content-section {
     .content-section p {
         font-size: 17px;
     }
+    /* Collapsible Dropdown Section */
+    .collapsible-section summary {
+        list-style: none; /* Removes default browser triangle */
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        cursor: pointer;
+        user-select: none;
+        margin-bottom: 14px;
+        transition: opacity 0.25s ease;
+    }
+    
+    /* Safari/WebKit default marker removal */
+    .collapsible-section summary::-webkit-details-marker {
+        display: none;
+    }
+    
+    .collapsible-section summary h2 {
+        margin: 0; /* Spacing handled by summary */
+        transition: color 0.25s ease, text-shadow 0.25s ease;
+    }
+    
+    /* Editorial Chevron Indicator */
+    .dropdown-icon {
+        font-size: 24px;
+        line-height: 1;
+        color: rgba(255, 255, 255, 0.65);
+        display: inline-block;
+        transform: translateY(-1px) rotate(0deg);
+        transition: transform 0.28s ease, color 0.25s ease, text-shadow 0.25s ease;
+    }
+    
+    /* Subtle hover cue */
+    .collapsible-section summary:hover h2,
+    .collapsible-section summary:hover .dropdown-icon {
+        color: #ffe45e;
+        text-shadow: 0 0 14px rgba(245, 197, 24, 0.55);
+    }
+    
+    /* Rotate chevron downward when open */
+    .collapsible-section[open] .dropdown-icon {
+        transform: translateY(1px) rotate(90deg);
+        color: #ffffff;
+    }
+    
+    .collapsible-section[open] summary:hover .dropdown-icon {
+        color: #ffe45e;
+    }
+    
+    /* Smooth fade-in when expanded */
+    .dropdown-content {
+        animation: fadeInDropdown 0.3s ease;
+    }
+    
+    @keyframes fadeInDropdown {
+        from {
+            opacity: 0;
+            transform: translateY(-4px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
 }
