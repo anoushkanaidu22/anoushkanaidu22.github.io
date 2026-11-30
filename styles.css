@@ -254,8 +254,8 @@ body {
 .collapsible-section summary {
     list-style: none;
     display: inline-flex;
-    align-items: center;
-    gap: 10px;
+    align-items: baseline;
+    gap: 12px;
     cursor: pointer;
     user-select: none;
     margin-bottom: 14px;
@@ -268,7 +268,7 @@ body {
     content: "";
 }
 
-/* Matches .content-section h2 styling (26px) while staying inline next to the arrow */
+/* Matches .content-section h2 styling (26px) */
 .dropdown-title {
     font-size: 26px;
     font-weight: 400;
@@ -278,30 +278,27 @@ body {
     transition: color 0.25s ease, text-shadow 0.25s ease;
 }
 
-/* Single Chevron Indicator positioned directly to the right of the title */
-.dropdown-icon {
-    font-size: 26px;
-    line-height: 1;
-    color: rgba(255, 255, 255, 0.7);
-    display: inline-block;
-    transform: translateY(-1px) rotate(0deg);
-    transition: transform 0.25s ease, color 0.25s ease, text-shadow 0.25s ease;
+/* Light gray "Read more" cue positioned right next to the section title */
+.collapsible-section summary::after {
+    content: "Read more";
+    font-size: 16px;
+    font-style: italic;
+    letter-spacing: 0.02em;
+    color: rgba(228, 228, 231, 0.6);
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+    transition: color 0.25s ease, text-shadow 0.25s ease;
 }
 
+/* Swap label to "Read less" when expanded */
+.collapsible-section[open] summary::after {
+    content: "Read less";
+}
+
+/* Hover accent */
 .collapsible-section summary:hover .dropdown-title,
-.collapsible-section summary:hover .dropdown-icon {
+.collapsible-section summary:hover::after {
     color: #ffe45e;
     text-shadow: 0 0 14px rgba(245, 197, 24, 0.55);
-}
-
-/* Rotate chevron downward when open */
-.collapsible-section[open] .dropdown-icon {
-    transform: translateY(1px) rotate(90deg);
-    color: #ffffff;
-}
-
-.collapsible-section[open] summary:hover .dropdown-icon {
-    color: #ffe45e;
 }
 
 /* Smooth fade-in when expanded */
