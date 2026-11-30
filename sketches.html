@@ -19,9 +19,10 @@
                 <!-- Populated automatically by nav.js -->
                 <nav id="site-nav" class="circle-nav" aria-label="Site navigation"></nav>
 
-                <p class="lead">Soon to come! Here, I will post various sketches I have drawn over the years.</p>
+                <p class="lead">Here, I post various sketches I have drawn over the years.</p>
             </div>
         </header>
+
         <section class="content-section">
             <details class="collapsible-section">
                 <summary>
@@ -34,8 +35,91 @@
                 </div>
             </details>
         </section>
-   </main>
+
+        <!-- 2026 -->
+        <section class="content-section year-gallery">
+            <h2>2026</h2>
+            <div class="vsco-grid">
+                <figure class="sketch-item">
+                    <img src="assets/sketches/IMG_2484_26.jpg" alt="Pencil sketch from 2026" loading="lazy">
+                </figure>
+            </div>
+        </section>
+
+        <!-- 2024 -->
+        <section class="content-section year-gallery">
+            <h2>2024</h2>
+            <div class="vsco-grid">
+                <figure class="sketch-item">
+                    <img src="assets/sketches/IMG_5718_24.jpg" alt="Pencil sketch from 2024" loading="lazy">
+                </figure>
+            </div>
+        </section>
+
+        <!-- 2023 -->
+        <section class="content-section year-gallery">
+            <h2>2023</h2>
+            <div class="vsco-grid">
+                <figure class="sketch-item">
+                    <img src="assets/sketches/IMG_5013_23.jpg" alt="Pencil sketch from 2023" loading="lazy">
+                </figure>
+            </div>
+        </section>
+
+        <!-- 2022 -->
+        <section class="content-section year-gallery">
+            <h2>2022</h2>
+            <div class="vsco-grid">
+                <figure class="sketch-item">
+                    <img src="assets/sketches/IMG_4977_22.jpg" alt="Pencil sketch from 2022" loading="lazy">
+                </figure>
+                <figure class="sketch-item">
+                    <img src="assets/sketches/IMG_5803_22.jpg" alt="Pencil sketch from 2022" loading="lazy">
+                </figure>
+                <figure class="sketch-item">
+                    <img src="assets/sketches/IMG_5807_22.jpg" alt="Pencil sketch from 2022" loading="lazy">
+                </figure>
+                <figure class="sketch-item">
+                    <img src="assets/sketches/IMG_6188_22.jpg" alt="Pencil sketch from 2022" loading="lazy">
+                </figure>
+            </div>
+        </section>
+    </main>
+
+    <!-- Fullscreen Lightbox Overlay -->
+    <div id="lightbox" class="lightbox" aria-hidden="true">
+        <img id="lightbox-img" src="" alt="Enlarged sketch">
+    </div>
 
     <script src="nav.js"></script>
+    <script>
+        const lightbox = document.getElementById("lightbox");
+        const lightboxImg = document.getElementById("lightbox-img");
+
+        document.querySelectorAll(".sketch-item img").forEach((img) => {
+            img.addEventListener("click", () => {
+                lightboxImg.src = img.src;
+                lightboxImg.alt = img.alt;
+                lightbox.classList.add("open");
+                lightbox.setAttribute("aria-hidden", "false");
+            });
+        });
+
+        // Clicking anywhere outside the image closes the lightbox
+        lightbox.addEventListener("click", (e) => {
+            if (e.target !== lightboxImg) {
+                lightbox.classList.remove("open");
+                lightbox.setAttribute("aria-hidden", "true");
+            }
+        });
+
+        // Escape key also closes the lightbox
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && lightbox.classList.contains("open")) {
+                lightbox.classList.remove("open");
+                lightbox.setAttribute("aria-hidden", "true");
+            }
+        });
+    </script>
 </body>
 </html>

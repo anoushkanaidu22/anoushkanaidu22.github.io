@@ -320,6 +320,84 @@ body {
     }
 }
 
+/* ==========================================================================
+   VSCO-STYLE SKETCH GALLERY & LIGHTBOX
+   ========================================================================== */
+.year-gallery {
+    margin-top: 48px;
+}
+
+.year-gallery h2 {
+    margin-bottom: 18px;
+}
+
+/* Multi-column masonry preserves every sketch's natural aspect ratio with equal gaps */
+.vsco-grid {
+    column-count: 2;
+    column-gap: 16px;
+}
+
+.sketch-item {
+    margin: 0 0 16px 0;
+    break-inside: avoid;
+    overflow: hidden;
+    background-color: rgba(10, 10, 12, 0.45);
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.75);
+}
+
+.sketch-item img {
+    display: block;
+    width: 100%;
+    height: auto;
+    cursor: zoom-in;
+    transition: transform 0.35s ease, filter 0.35s ease;
+}
+
+.sketch-item:hover img {
+    transform: scale(1.015);
+    filter: brightness(1.05);
+}
+
+/* Lightbox Overlay */
+.lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background-color: rgba(5, 5, 8, 0.88);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 36px;
+    box-sizing: border-box;
+    cursor: zoom-out;
+    
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.28s ease;
+}
+
+.lightbox.open {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.lightbox img {
+    max-width: 90vw;
+    max-height: 88vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    cursor: default;
+    box-shadow: 0 12px 48px rgba(0, 0, 0, 0.95);
+    transform: scale(0.96);
+    transition: transform 0.28s ease;
+}
+
+.lightbox.open img {
+    transform: scale(1);
+}
+
 /* Dim all page text noticeably when hovering over a navigation circle */
 body:has(.nav-item:hover) #name,
 body:has(.nav-item:hover) .lead,
