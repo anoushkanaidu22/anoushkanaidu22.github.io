@@ -248,6 +248,35 @@ body {
     color: #ffffff;
 }
 
+/* Bullet List & Editorial Links */
+.link-list {
+    margin: 0;
+    padding-left: 22px;
+    font-size: 18px;
+    line-height: 1.85;
+    color: #e4e4e7;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9), 0 0 18px rgba(0, 0, 0, 0.7);
+}
+
+.link-list li {
+    margin-bottom: 6px;
+}
+
+.link-list a {
+    color: #e4e4e7;
+    text-decoration: underline;
+    text-decoration-color: rgba(255, 255, 255, 0.35);
+    text-underline-offset: 4px;
+    transition: color 0.25s ease, text-decoration-color 0.25s ease, text-shadow 0.25s ease;
+}
+
+.link-list a:hover,
+.link-list a:focus-visible {
+    color: #ffe45e;
+    text-decoration-color: #ffe45e;
+    text-shadow: 0 0 14px rgba(245, 197, 24, 0.55);
+}
+
 /* ==========================================================================
    COLLAPSIBLE DROPDOWN SECTION (Applies to all screen sizes)
    ========================================================================== */
