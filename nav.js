@@ -1,4 +1,10 @@
 document.addEventListener("DOMContentLoaded", () => {
+    const favicon = document.createElement("link");
+    favicon.rel = "icon";
+    favicon.type = "image/jpeg";
+    favicon.href = "assets/Website_icon.jpg";
+
+    document.head.appendChild(favicon);
     const navContainer = document.getElementById("site-nav");
     if (!navContainer) return;
 
