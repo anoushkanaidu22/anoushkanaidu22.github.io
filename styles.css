@@ -277,6 +277,22 @@ body {
     text-shadow: 0 0 14px rgba(245, 197, 24, 0.55);
 }
 
+.inline-link {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: rgba(255, 255, 255, 0.4);
+    text-underline-offset: 4px;
+    transition: color 0.25s ease, text-decoration-color 0.25s ease, text-shadow 0.25s ease;
+}
+
+.inline-link:hover,
+.inline-link:focus-visible {
+    color: #ffe45e;
+    text-decoration-color: #ffe45e;
+    text-shadow: 0 0 14px rgba(245, 197, 24, 0.55);
+}
+
+
 /* ==========================================================================
    COLLAPSIBLE DROPDOWN SECTION (Applies to all screen sizes)
    ========================================================================== */
