@@ -292,6 +292,65 @@ body {
     text-shadow: 0 0 14px rgba(245, 197, 24, 0.55);
 }
 
+/* Notes Article List with Dotted Leaders */
+.notes-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.notes-list li {
+    margin-bottom: 14px;
+}
+
+.note-row {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    text-decoration: none;
+    color: #e4e4e7;
+    font-size: 18px;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9), 0 0 18px rgba(0, 0, 0, 0.7);
+    transition: color 0.25s ease, text-shadow 0.25s ease;
+}
+
+.note-title {
+    flex-shrink: 1;
+}
+
+.note-dots {
+    flex: 1;
+    border-bottom: 1px dotted rgba(228, 228, 231, 0.4);
+    transform: translateY(-4px);
+    min-width: 16px;
+    transition: border-color 0.25s ease;
+}
+
+.note-date {
+    flex-shrink: 0;
+    color: rgba(228, 228, 231, 0.65);
+    font-size: 16px;
+    white-space: nowrap;
+    transition: color 0.25s ease;
+}
+
+.note-row:hover .note-title,
+.note-row:focus-visible .note-title {
+    color: #ffe45e;
+    text-shadow: 0 0 14px rgba(245, 197, 24, 0.55);
+}
+
+.note-row:hover .note-dots,
+.note-row:focus-visible .note-dots {
+    border-bottom-color: rgba(255, 228, 94, 0.65);
+}
+
+.note-row:hover .note-date,
+.note-row:focus-visible .note-date {
+    color: #ffe45e;
+}
+
+
 
 /* ==========================================================================
    COLLAPSIBLE DROPDOWN SECTION (Applies to all screen sizes)
