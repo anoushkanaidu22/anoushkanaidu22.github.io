@@ -12,7 +12,8 @@ document.addEventListener("DOMContentLoaded", () => {
         { label: "home", href: "/" },
         { label: "sketches", href: "/sketches" },
         { label: "music", href: "/music" },
-        { label: "notes", href: "/notes" }
+        { label: "notes", href: "/notes" },
+        { label: "photos", href: "/photos" }
     ];
 
     // Normalize current path (strips trailing slash and .html extension)

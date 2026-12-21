@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photos — Anoushka Naidu</title>
+    <link rel="icon" type="image/jpeg" href="assets/Website_icon.jpg?v=2">
+    <link rel="apple-touch-icon" href="assets/Website_icon.jpg?v=2">
+    <!-- Google Font: IM Fell English -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <main class="container">
+        <header class="intro">
+            <h1 id="name">Photos</h1>
+
+            <div class="lead-wrapper">
+                <!-- Populated automatically by nav.js -->
+                <nav id="site-nav" class="circle-nav" aria-label="Site navigation"></nav>
+
+                <p class="lead">Random photos either taken on my iPhone 16 or my Pentax MX-1.</p>
+            </div>
+        </header>
+
+        <section class="content-section year-gallery">
+            <div class="vsco-grid">
+                <figure class="sketch-item">
+                    <img src="assets/photos/071426.jpg" alt="Photo" loading="lazy">
+                </figure>
+                <figure class="sketch-item">
+                    <img src="assets/photos/101626..jpg" alt="Photo" loading="lazy">
+                </figure>
+                <!-- Add more <figure class="sketch-item"> blocks as needed -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Fullscreen Lightbox Overlay -->
+    <div id="lightbox" class="lightbox" aria-hidden="true">
+        <img id="lightbox-img" src="" alt="Enlarged photo">
+    </div>
+
+    <script src="nav.js"></script>
+    <script>
+        const lightbox = document.getElementById("lightbox");
+        const lightboxImg = document.getElementById("lightbox-img");
+
+        document.querySelectorAll(".sketch-item img").forEach((img) => {
+            img.addEventListener("click", () => {
+                lightboxImg.src = img.src;
+                lightboxImg.alt = img.alt;
+                lightbox.classList.add("open");
+                lightbox.setAttribute("aria-hidden", "false");
+            });
+        });
+
+        // Clicking anywhere outside the image closes the lightbox
+        lightbox.addEventListener("click", (e) => {
+            if (e.target !== lightboxImg) {
+                lightbox.classList.remove("open");
+                lightbox.setAttribute("aria-hidden", "true");
+            }
+        });
+
+        // Escape key also closes the lightbox
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && lightbox.classList.contains("open")) {
+                lightbox.classList.remove("open");
+                lightbox.setAttribute("aria-hidden", "true");
+            }
+        });
+    </script>
+</body>
+</html>
+
+
